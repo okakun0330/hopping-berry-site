@@ -1,0 +1,38 @@
+import Reveal from './Reveal.jsx';
+
+const SCENES = [
+  { icon: '🎉', color: 'icon-red', title: '地域イベント・観光地', tags: ['お祭り', '観光スポット', '地域行事', '特別イベント'] },
+  { icon: '🏪', color: 'icon-green', title: '商業施設 / キッズイベント', tags: ['ショッピングモール', 'キッズフェス', '保育園・幼稚園', '子供向けイベント'] },
+  { icon: '🏟', color: 'icon-blue', title: '老人ホーム / 学校行事 etc.', tags: ['老人ホーム', '学校行事', '企業イベント', 'パーティー'] },
+];
+
+export default function Scenes() {
+  return (
+    <section className="section" id="scenes">
+      <div className="wrap">
+        <Reveal as="p" className="eyebrow">Scene</Reveal>
+        <Reveal as="h2" className="section-title" delay={0.05}>対応可能なシーン</Reveal>
+
+        <div className="scene-list">
+          {SCENES.map((s, i) => (
+            <Reveal
+              as="div"
+              className="scene-row"
+              key={s.title}
+              delay={i * 0.08}
+              whileHover={{ x: 6 }}
+            >
+              <div className={`scene-icon ${s.color}`}>{s.icon}</div>
+              <div className="scene-body">
+                <h4>{s.title}</h4>
+                <div className="tag-group">
+                  {s.tags.map((t) => <span key={t}>{t}</span>)}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
