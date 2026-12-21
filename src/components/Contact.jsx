@@ -31,14 +31,14 @@ export default function Contact() {
             <Reveal
               as="a"
               className="contact-link"
-              href="https://instagram.com/hoppi_ngberry"
+              href="https://www.instagram.com/hopiberry_fukui/"
               target="_blank"
               rel="noopener"
               whileHover={{ y: -2, boxShadow: '0 10px 18px -8px rgba(107,47,160,.3)' }}
               y={0}
             >
               <span className="contact-icon">📷</span>
-              <span><strong>Instagram</strong><br />@hoppi_ngberry</span>
+              <span><strong>Instagram</strong><br />@hopiberry_fukui</span>
             </Reveal>
             <Reveal
               as="a"
