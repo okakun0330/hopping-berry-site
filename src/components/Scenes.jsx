@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Phrase from './Phrase.jsx';
 import Icon from './Icon.jsx';
 
 const SCENES = [
@@ -26,7 +27,7 @@ export default function Scenes() {
             >
               <div className={`scene-icon ${s.color}`}><Icon name={s.icon} size={28} /></div>
               <div className="scene-body">
-                <h4>{s.title}</h4>
+                <h4><Phrase>{s.title.replace(' / ', ' /\u00a0|')}</Phrase></h4>
                 <div className="tag-group">
                   {s.tags.map((t, n) => (
                     <motion.span

@@ -1,4 +1,5 @@
 import Reveal from './Reveal.jsx';
+import Phrase from './Phrase.jsx';
 import Icon from './Icon.jsx';
 
 const STYLE_ITEMS = [
@@ -12,7 +13,7 @@ export default function Contact() {
     <section className="section section-alt" id="contact">
       <div className="wrap">
         <Reveal as="p" className="eyebrow">Style &amp; Contact</Reveal>
-        <Reveal as="h2" className="section-title" delay={0.05}>出演スタイル・お問い合わせ</Reveal>
+        <Reveal as="h2" className="section-title" delay={0.05}><Phrase>出演スタイル・|お問い合わせ</Phrase></Reveal>
 
         <div className="style-contact-grid">
           <Reveal as="div" className="style-box">

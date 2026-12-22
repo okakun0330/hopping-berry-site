@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Phrase from './Phrase.jsx';
 import Icon from './Icon.jsx';
 
 const CHARMS = [
@@ -20,7 +21,7 @@ export default function Voice() {
     <section className="section section-alt" id="voice">
       <div className="wrap">
         <Reveal as="p" className="eyebrow">Charm &amp; Voice</Reveal>
-        <Reveal as="h2" className="section-title" delay={0.05}>Hopping Berryの魅力とお客様の声</Reveal>
+        <Reveal as="h2" className="section-title" delay={0.05}><Phrase>Hopping Berryの|魅力と|お客様の声</Phrase></Reveal>
 
         <div className="charm-voice-grid">
           <Reveal as="div" className="charm-box">

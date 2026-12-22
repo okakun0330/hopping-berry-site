@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Phrase from './Phrase.jsx';
 import Count from './Count.jsx';
 import { TIMELINE } from './timeline.js';
 
@@ -16,7 +17,7 @@ export default function Numbers() {
     <section className="section" id="numbers">
       <div className="wrap">
         <Reveal as="p" className="eyebrow">Numbers</Reveal>
-        <Reveal as="h2" className="section-title" delay={0.05}>数字で見るHopping Berry</Reveal>
+        <Reveal as="h2" className="section-title" delay={0.05}><Phrase>数字で見る|Hopping Berry</Phrase></Reveal>
 
         <div className="stat-grid">
           {STATS.map((s, i) => (
