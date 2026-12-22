@@ -1,4 +1,20 @@
+import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Icon from './Icon.jsx';
+
+const GENRES = ['クラシック', 'J-pop', '昭和歌謡', '童謡', 'オリジナル曲'];
+const AUDIENCE = [
+  { label: 'お子様', icon: 'smile' },
+  { label: 'ファミリー', icon: 'people' },
+  { label: '大人', icon: 'mic' },
+  { label: 'シニア', icon: 'star' },
+];
+
+const pop = {
+  off: { opacity: 0, scale: 0.4 },
+  on: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 260, damping: 15 } },
+};
+const group = { initial: 'off', whileInView: 'on', viewport: { once: true }, transition: { staggerChildren: 0.14 } };
 
 export default function About() {
   return (
@@ -17,11 +33,28 @@ export default function About() {
         <div className="philosophy-grid">
           <Reveal as="div" className="philosophy-card">
             <h4>音楽を身近に</h4>
-            <p>クラシック・J-pop・昭和歌謡・童謡・オリジナル曲など、ジャンルの垣根を超えて楽しめるステージに。</p>
+            <motion.ul className="genre-chips" {...group}>
+              {GENRES.map((g) => <motion.li key={g} variants={pop}>{g}</motion.li>)}
+            </motion.ul>
+            <p>ジャンルの垣根を超えて楽しめるステージに。</p>
           </Reveal>
           <Reveal as="div" className="philosophy-card" delay={0.1}>
             <h4>柔軟性・対応力</h4>
-            <p>小さなお子様向け、ファミリー向け、大人向けなど、来場者層に合わせて構成します。</p>
+            <div className="audience">
+              <motion.i
+                className="audience-line" aria-hidden="true"
+                initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
+                transition={{ duration: 1, ease: 'easeInOut' }}
+              />
+              <motion.ul {...group}>
+                {AUDIENCE.map((a) => (
+                  <motion.li key={a.label} variants={pop}>
+                    <span><Icon name={a.icon} size={22} /></span>{a.label}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
+            <p>来場者層に合わせて構成します。</p>
           </Reveal>
           <Reveal as="div" className="philosophy-card wide" delay={0.2}>
             <h4>来た人を必ず笑顔に、元気を届ける</h4>

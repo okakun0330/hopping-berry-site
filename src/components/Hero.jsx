@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const container = {
   hidden: {},
@@ -10,10 +10,13 @@ const item = {
 };
 
 export default function Hero() {
+  const { scrollY } = useScroll();
+  const lift = useTransform(scrollY, [0, 600], [0, -90]);
+  const fade = useTransform(scrollY, [0, 520], [1, 0.25]);
   return (
     <section className="hero" id="hero">
       <div className="hero-sparkle" aria-hidden="true"></div>
-      <motion.div className="wrap hero-inner" variants={container} initial="hidden" animate="show">
+      <motion.div className="hero-shift" style={{ y: lift, opacity: fade }}><motion.div className="wrap hero-inner" variants={container} initial="hidden" animate="show">
         <motion.p className="hero-eyebrow" variants={item}>音楽で彩る、特別なひととき</motion.p>
         <motion.img src="/assets/logo.png" alt="Hopping Berry" className="hero-logo" variants={item} />
         <motion.p className="hero-lead" variants={item}>
@@ -37,7 +40,16 @@ export default function Hero() {
             ユニットについて見る
           </motion.a>
         </motion.div>
-      </motion.div>
+        <motion.div className="eq" variants={item} aria-hidden="true">
+          {[0.9, 0.5, 1.2, 0.7, 1, 0.6, 1.1, 0.8, 0.95].map((d, i) => (
+            <motion.i
+              key={i}
+              animate={{ scaleY: [0.25, 1, 0.25] }}
+              transition={{ duration: d, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          ))}
+        </motion.div>
+      </motion.div></motion.div>
 
       <motion.img
         src="/assets/hero-duo.png"

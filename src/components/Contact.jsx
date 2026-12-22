@@ -1,9 +1,10 @@
 import Reveal from './Reveal.jsx';
+import Icon from './Icon.jsx';
 
 const STYLE_ITEMS = [
-  { icon: '🎵', color: 'icon-pink', title: '演奏スタイル', text: '音源使用 or 生歌 バンド対応可能' },
-  { icon: '⏱', color: 'icon-red', title: 'セット時間', text: '5分〜OK' },
-  { icon: '¥', color: 'icon-blue', title: '料金', text: '40,000円〜　内容により応相談' },
+  { icon: 'music', color: 'icon-pink', title: '演奏スタイル', text: '音源使用 or 生歌 バンド対応可能' },
+  { icon: 'clock', color: 'icon-red', title: 'セット時間', text: '5分〜OK' },
+  { icon: 'yen', color: 'icon-blue', title: '料金', text: '40,000円〜　内容により応相談' },
 ];
 
 export default function Contact() {
@@ -19,7 +20,7 @@ export default function Contact() {
             <ul className="style-list">
               {STYLE_ITEMS.map((s) => (
                 <li key={s.title}>
-                  <span className={`charm-icon ${s.color}`}>{s.icon}</span>
+                  <span className={`charm-icon ${s.color}`}><Icon name={s.icon} /></span>
                   <div><strong>{s.title}</strong><p>{s.text}</p></div>
                 </li>
               ))}
@@ -37,7 +38,7 @@ export default function Contact() {
               whileHover={{ y: -2, boxShadow: '0 10px 18px -8px rgba(107,47,160,.3)' }}
               y={0}
             >
-              <span className="contact-icon">📷</span>
+              <span className="contact-icon"><Icon name="camera" /></span>
               <span><strong>Instagram</strong><br />@hopiberry_fukui</span>
             </Reveal>
             <Reveal
@@ -47,7 +48,7 @@ export default function Contact() {
               whileHover={{ y: -2, boxShadow: '0 10px 18px -8px rgba(107,47,160,.3)' }}
               y={0}
             >
-              <span className="contact-icon">✉</span>
+              <span className="contact-icon"><Icon name="mail" /></span>
               <span><strong>メール</strong><br />fukuinoseika@gmail.com</span>
             </Reveal>
             <p className="contact-note">出演依頼・ご相談は DM またはメールで承ります。<br />ぜひお気軽にお問い合わせください♪</p>

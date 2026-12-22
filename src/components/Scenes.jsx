@@ -1,9 +1,11 @@
+import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Icon from './Icon.jsx';
 
 const SCENES = [
-  { icon: '🎉', color: 'icon-red', title: '地域イベント・観光地', tags: ['お祭り', '観光スポット', '地域行事', '特別イベント'] },
-  { icon: '🏪', color: 'icon-green', title: '商業施設 / キッズイベント', tags: ['ショッピングモール', 'キッズフェス', '保育園・幼稚園', '子供向けイベント'] },
-  { icon: '🏟', color: 'icon-blue', title: '老人ホーム / 学校行事 etc.', tags: ['老人ホーム', '学校行事', '企業イベント', 'パーティー'] },
+  { icon: 'flag', color: 'icon-red', title: '地域イベント・観光地', tags: ['お祭り', '観光スポット', '地域行事', '特別イベント'] },
+  { icon: 'shop', color: 'icon-green', title: '商業施設 / キッズイベント', tags: ['ショッピングモール', 'キッズフェス', '保育園・幼稚園', '子供向けイベント'] },
+  { icon: 'school', color: 'icon-blue', title: '老人ホーム / 学校行事 etc.', tags: ['老人ホーム', '学校行事', '企業イベント', 'パーティー'] },
 ];
 
 export default function Scenes() {
@@ -22,11 +24,21 @@ export default function Scenes() {
               delay={i * 0.08}
               whileHover={{ x: 6 }}
             >
-              <div className={`scene-icon ${s.color}`}>{s.icon}</div>
+              <div className={`scene-icon ${s.color}`}><Icon name={s.icon} size={28} /></div>
               <div className="scene-body">
                 <h4>{s.title}</h4>
                 <div className="tag-group">
-                  {s.tags.map((t) => <span key={t}>{t}</span>)}
+                  {s.tags.map((t, n) => (
+                    <motion.span
+                      key={t}
+                      initial={{ opacity: 0, y: 10, scale: 0.8 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.25 + n * 0.1 }}
+                    >
+                      {t}
+                    </motion.span>
+                  ))}
                 </div>
               </div>
             </Reveal>

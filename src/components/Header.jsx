@@ -13,6 +13,17 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (list) => list.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll);
@@ -42,7 +53,10 @@ export default function Header() {
           </a>
           <nav className="main-nav">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>{l.label}</a>
+              <a key={l.href} href={l.href} aria-current={active === l.href ? 'true' : undefined}>
+                {l.label}
+                {active === l.href && <motion.span layoutId="nav-line" className="nav-line" />}
+              </a>
             ))}
             <a href="#contact" className="nav-cta">お問い合わせ</a>
           </nav>

@@ -30,6 +30,7 @@ export default function Reveal({
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay }}
       whileHover={whileHover}
       whileTap={whileTap}
+      onViewportEnter={(entry) => entry?.target.classList.add('in')}
       {...rest}
     >
       {children}

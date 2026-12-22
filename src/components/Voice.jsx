@@ -1,10 +1,12 @@
+import { motion } from 'framer-motion';
 import Reveal from './Reveal.jsx';
+import Icon from './Icon.jsx';
 
 const CHARMS = [
-  { icon: '🎤', color: 'icon-pink', title: '本格派ボーカル', text: '合唱・声楽出身の確かな技術' },
-  { icon: '🎭', color: 'icon-red', title: '豊かな表現力', text: 'ミュージカル対応の演技スキル' },
-  { icon: '✨', color: 'icon-blue', title: '「魅せる」ステージ', text: 'ビジュアル・ステージング含めた演出' },
-  { icon: '👥', color: 'icon-green', title: 'イベントに合わせた選曲', text: '子どもから大人まで楽しめる選曲が可能' },
+  { icon: 'mic', color: 'icon-pink', title: '本格派ボーカル', text: '合唱・声楽出身の確かな技術' },
+  { icon: 'smile', color: 'icon-red', title: '豊かな表現力', text: 'ミュージカル対応の演技スキル' },
+  { icon: 'star', color: 'icon-blue', title: '「魅せる」ステージ', text: 'ビジュアル・ステージング含めた演出' },
+  { icon: 'people', color: 'icon-green', title: 'イベントに合わせた選曲', text: '子どもから大人まで楽しめる選曲が可能' },
 ];
 
 const VOICES = [
@@ -26,7 +28,7 @@ export default function Voice() {
             <ul className="charm-list">
               {CHARMS.map((c) => (
                 <li key={c.title}>
-                  <span className={`charm-icon ${c.color}`}>{c.icon}</span>
+                  <span className={`charm-icon ${c.color}`}><Icon name={c.icon} /></span>
                   <div><strong>{c.title}</strong><p>{c.text}</p></div>
                 </li>
               ))}
@@ -36,10 +38,17 @@ export default function Voice() {
           <Reveal as="div" className="voice-box" delay={0.1}>
             <h3>お客様の声</h3>
             {VOICES.map((v) => (
-              <div className={`bubble ${v.cls}`} key={v.cls}>
+              <motion.div
+                className={`bubble ${v.cls}`}
+                key={v.cls}
+                initial={{ opacity: 0, scale: 0.7, x: -20 }}
+                whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.2 + VOICES.indexOf(v) * 0.3 }}
+              >
                 <p>{v.text}</p>
                 <span>{v.who}</span>
-              </div>
+              </motion.div>
             ))}
           </Reveal>
         </div>

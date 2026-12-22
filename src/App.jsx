@@ -1,3 +1,5 @@
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import Numbers from './components/Numbers.jsx';
 import BgDecor from './components/BgDecor.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
@@ -11,13 +13,17 @@ import Footer from './components/Footer.jsx';
 import FabContact from './components/FabContact.jsx';
 
 export default function App() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <motion.div className="progress" style={{ scaleX: progress }} aria-hidden="true" />
       <BgDecor />
       <Header />
       <main id="top">
         <Hero />
         <About />
+        <Numbers />
         <Members />
         <Works />
         <Voice />
@@ -26,6 +32,6 @@ export default function App() {
       </main>
       <Footer />
       <FabContact />
-    </>
+    </MotionConfig>
   );
 }
