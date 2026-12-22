@@ -458,3 +458,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-off
   .tag-group{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;}
   .tag-group span{text-align:center;padding:8px 6px;}
 }
+/* tighter spacing around the neon text */
+.marquee{padding:4px 0;}
+.marquee-row{padding:8px 0;margin:-7px 0;}
+.marquee-track{line-height:1.3;}
+.marquee + .section{padding-top:28px;}
