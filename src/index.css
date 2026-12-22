@@ -429,10 +429,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-off
 .hop-word{display:inline-block;white-space:nowrap;}
 .hop-word+.hop-word{color:var(--pink-deep);}
 .hop{display:inline-block;}
-.marquee{position:relative;z-index:1;overflow:hidden;padding:46px 0;background:linear-gradient(180deg,transparent 0,#1c0b31 24%,#1c0b31 76%,transparent 100%);}
-.marquee-row{overflow:hidden;padding:4px 0;}
-.marquee-row.pink{color:#ffd9ee;text-shadow:0 0 4px #fff,0 0 10px #ff4fae,0 0 22px #ff4fae,0 0 40px #ff2d9b;}
-.marquee-row.aqua{color:#e3f9ff;text-shadow:0 0 4px #fff,0 0 10px #47d3ff,0 0 22px #47d3ff,0 0 40px #12b5f5;}
+.marquee{position:relative;z-index:1;overflow:hidden;padding:18px 0;}
+.marquee-row{overflow:hidden;padding:14px 0;margin:-6px 0;}
+.marquee-row.pink{color:#ff2e97;text-shadow:0 0 6px rgba(255,79,174,.55),0 0 16px rgba(255,79,174,.45);}
+.marquee-row.aqua{color:#0fb3f0;text-shadow:0 0 6px rgba(71,211,255,.65),0 0 16px rgba(71,211,255,.55);}
 .marquee-track{display:flex;width:max-content;white-space:nowrap;line-height:1.6;font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(28px,8vw,48px);letter-spacing:.04em;animation:marquee 18s linear infinite;}
 .marquee-track span{white-space:pre;}
 .marquee-row.aqua .marquee-track{animation-direction:reverse;}
