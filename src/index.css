@@ -440,7 +440,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-off
 .marquee-row.pink{animation:neon 5s ease-in-out -2.5s infinite;}
 @keyframes neon{0%,100%{opacity:1;}46%{opacity:1;}50%{opacity:.72;}54%{opacity:1;}}
 @keyframes marquee{to{transform:translateX(-50%);}}
-@media (prefers-reduced-motion:reduce){.marquee-track,.marquee-row.pink,.marquee-row.aqua{animation:none;}}
+@media (prefers-reduced-motion:reduce){.marquee-row.pink,.marquee-row.aqua{animation:none;}.marquee-track{animation-duration:40s;}}
 
 /* ===== line breaks & balance ===== */
 .nb{display:inline-block;}
