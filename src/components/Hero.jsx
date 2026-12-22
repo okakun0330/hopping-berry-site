@@ -9,6 +9,11 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
 };
 
+const WORDS = [
+  { text: '音楽で彩る、', start: 0 },
+  { text: '特別なひととき', start: 6 },
+];
+
 export default function Hero() {
   const { scrollY } = useScroll();
   const lift = useTransform(scrollY, [0, 600], [0, -90]);
@@ -17,7 +22,23 @@ export default function Hero() {
     <section className="hero" id="hero">
       <div className="hero-sparkle" aria-hidden="true"></div>
       <motion.div className="hero-shift" style={{ y: lift, opacity: fade }}><motion.div className="wrap hero-inner" variants={container} initial="hidden" animate="show">
-        <motion.p className="hero-eyebrow" variants={item}>音楽で彩る、特別なひととき</motion.p>
+        <p className="hero-eyebrow" aria-label="音楽で彩る、特別なひととき">
+          {WORDS.map((w) => (
+            <span className="hop-word" key={w.text} aria-hidden="true">
+              {[...w.text].map((c, i) => (
+                <motion.span
+                  key={i}
+                  className="hop"
+                  initial={{ opacity: 0, y: -34, rotate: -18, scale: 0.6 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 13, delay: 0.3 + (w.start + i) * 0.08 }}
+                >
+                  {c}
+                </motion.span>
+              ))}
+            </span>
+          ))}
+        </p>
         <motion.img src="/assets/logo.png" alt="Hopping Berry" className="hero-logo" variants={item} />
         <motion.p className="hero-lead" variants={item}>
           福井県を中心に活動する<br className="sp-only" />男女音楽ユニット

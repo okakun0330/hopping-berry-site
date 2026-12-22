@@ -423,3 +423,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-off
   .eq{display:none;}
 }
 .hero-shift{width:100%;position:relative;z-index:3;}
+
+/* ===== kinetic typography ===== */
+.hero-eyebrow{font-size:clamp(21px,6vw,30px);letter-spacing:.12em;font-weight:700;line-height:1.6;}
+.hop-word{display:inline-block;white-space:nowrap;}
+.hop-word+.hop-word{color:var(--pink-deep);}
+.hop{display:inline-block;}
+.marquee{position:relative;z-index:1;overflow:hidden;}
+.marquee-row{overflow:hidden;padding:6px 0;}
+.marquee-row.pink{background:#f48fc0;color:#fff;}
+.marquee-row.aqua{background:#b5e5f7;color:#2478a8;}
+.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(26px,7vw,44px);animation:marquee 18s linear infinite;}
+.marquee-track span{white-space:pre;}
+.marquee-row.aqua .marquee-track{animation-direction:reverse;}
+@keyframes marquee{to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;}}

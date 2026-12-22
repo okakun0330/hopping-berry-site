@@ -1,4 +1,5 @@
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import Marquee from './components/Marquee.jsx';
 import Numbers from './components/Numbers.jsx';
 import BgDecor from './components/BgDecor.jsx';
 import Header from './components/Header.jsx';
@@ -22,6 +23,7 @@ export default function App() {
       <Header />
       <main id="top">
         <Hero />
+        <Marquee />
         <About />
         <Numbers />
         <Members />
