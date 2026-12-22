@@ -5,7 +5,7 @@ import Icon from './Icon.jsx';
 const STYLE_ITEMS = [
   { icon: 'music', color: 'icon-pink', title: '演奏スタイル', text: '音源使用 or 生歌 バンド対応可能' },
   { icon: 'clock', color: 'icon-red', title: 'セット時間', text: '5分〜OK' },
-  { icon: 'yen', color: 'icon-blue', title: '料金', text: '40,000円〜　内容により応相談' },
+  { icon: 'yen', color: 'icon-blue', title: '料金', text: '50,000円〜　内容により応相談' },
 ];
 
 export default function Contact() {
